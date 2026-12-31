@@ -4,9 +4,7 @@ Interfaz web interactiva para la fase de selección y bloqueo (**Pick & Ban**) d
 
 ## 🌐 Ver página en vivo (GitHub Pages)
 
-👉 **[Abrir Map Draft UI](https://github.com/AvenaQuaker/Personal/MapasCono/MuchaLucha.HTML)**
-
-*(Nota: Si tu archivo HTML principal tiene otro nombre en lugar de `index.html`, accede mediante `https://tu-usuario.github.io/nombre-del-repo/tu-archivo.html`)*
+👉 **[Abrir Map Draft UI](https://avenaquaker.github.io//Personal/MapasCono/MuchaLucha.HTML)**
 
 ## ✨ Características
 
