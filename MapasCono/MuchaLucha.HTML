@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heroes of the Storm - Estructura de Mapas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@popperjs/core@2" defer></script>
+<script src="https://unpkg.com/tippy.js@6" defer></script>  
+    <link rel="stylesheet" href="ML.css" />
+    <script src="ML.js" defer></script>
+</head>
+<body>
+    <main class="hots-stage flex items-center relative px-4 sm:px-8 lg:px-12 py-6">
+        
+        <!-- Contenedor izquierdo (~62% del ancho en pantallas grandes para dejar espacio libre a la derecha como en la referencia) -->
+        <section class="w-full lg:w-[63%] xl:w-[60%] max-w-[960px] z-10">
+        
+        <!-- GRID DE 11 MAPAS (2 arriba + 3x3 abajo) -->
+        <div id="mapsGrid" class="maps-grid">
+            <!-- Las tarjetas se renderizan desde el arreglo MAPS_DATA en JS, o puedes escribirlas directo en HTML -->
+        </div>
+
+        </section>
+        </div>
+    </main>
+</body>
+</html>

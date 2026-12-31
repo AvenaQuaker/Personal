@@ -1,0 +1,198 @@
+
+    :root {
+      /* Cambia esta URL por tu imagen de fondo principal */
+      --bg-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1920&q=85');
+      --frame-glow: #00a8ff;
+      --frame-border: #38bdf8;
+      --frame-dark: #071224;
+
+      --hots-clip: polygon(
+    14px 0%,
+    calc(100% - 14px) 0%,
+    100% 14px,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    22px 100%,
+    0% calc(100% - 22px),
+    0% 14px
+  );
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #050a14;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor principal de pantalla completa con imagen de fondo */
+    .hots-stage {
+      min-height: 100vh;
+      width: 100vw;
+      background-image:
+        radial-gradient(circle at 75% 45%, rgba(6, 14, 28, 0.15) 0%, rgba(5, 10, 20, 0.72) 70%, rgba(4, 8, 16, 0.92) 100%),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+      transition: background-image 0.4s ease-in-out;
+    }
+
+    /* ==========================================================================
+       GRID ASIMÉTRICO DE 11 SLOTS (2 arriba centrados + 3x3 abajo)
+       Usamos 6 columnas en desktop: cada tarjeta ocupa 2 columnas.
+       ========================================================================== */
+    .maps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+      width: 100%;
+    }
+
+    /* Fila 1: 2 tarjetas centradas sobre las 3 columnas inferiores */
+    .maps-grid .map-slot:nth-child(1) {
+      grid-column: 2 / span 2;
+    }
+    .maps-grid .map-slot:nth-child(2) {
+      grid-column: 4 / span 2;
+    }
+
+    /* Filas 2, 3 y 4: 3 tarjetas por fila (cada una ocupa 2 de las 6 columnas) */
+    .maps-grid .map-slot:nth-child(n + 3) {
+      grid-column: span 2;
+    }
+
+    /* Responsividad para tablets y móviles */
+    @media (max-width: 1024px) {
+      .maps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .maps-grid .map-slot:nth-child(1),
+      .maps-grid .map-slot:nth-child(2),
+      .maps-grid .map-slot:nth-child(n + 3) {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .maps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+      .maps-grid .map-slot:last-child {
+        grid-column: 1 / -1;
+        max-width: 52%;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+
+    /* Contenedor exterior que actúa como borde brillante */
+.map-frame {
+  position: relative;
+  aspect-ratio: 16 / 9; /* Ajusta la proporción si tus imágenes son más altas, ej. 16 / 10 */
+  padding: 4px;         /* Grosor del marco azul */
+  background: linear-gradient(180deg, #5ce1ff 0%, #1b75d1 50%, #0d3b7a 100%);
+  clip-path: var(--hots-clip);
+  filter: drop-shadow(0 0 8px rgba(0, 195, 255, 0.55));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.map-frame:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 14px rgba(92, 225, 255, 0.9));
+}
+
+/* Contenedor interior que recorta la imagen con la misma forma */
+.map-inner {
+  width: 100%;
+  height: 100%;
+  clip-path: var(--hots-clip);
+  background: #070d19;
+  overflow: hidden;
+  position: relative;
+}
+
+/* La imagen ocupa TODO el interior sin márgenes */
+.map-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* Llena todo el espacio sin deformarse */
+  object-position: center;
+  display: block;
+}
+
+/* Borde interno sutil para dar profundidad al marco */
+.map-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+/* Estilo del contenedor del tooltip */
+.tippy-box[data-theme~='hots'] {
+  background: rgba(10, 18, 36, 0.95);
+  border: 1px solid #5ce1ff;
+  box-shadow: 0 0 15px rgba(0, 195, 255, 0.5);
+  border-radius: 6px;
+}
+
+.hots-actions {
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+}
+
+.hots-actions button {
+  padding: 6px 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-ban { background: #dc2626; }
+.btn-ban:hover { background: #ef4444; }
+
+.btn-pick { background: #16a34a; }
+.btn-pick:hover { background: #22c55e; }
+
+/* Estados visuales sobre la tarjeta del mapa */
+.map-frame.is-banned {
+  filter: grayscale(100%) brightness(0.45) drop-shadow(0 0 10px rgba(239, 68, 68, 0.8));
+}
+
+.map-frame.is-picked {
+  filter: drop-shadow(0 0 16px rgba(34, 197, 94, 0.95));
+  transform: scale(1.03);
+}
+
+@keyframes pulse-picked {
+  0%, 100% {
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.75))
+            drop-shadow(0 0 22px rgba(74, 222, 128, 0.45));
+  }
+  50% {
+    transform: scale(1.055);
+    filter: drop-shadow(0 0 18px rgba(34, 197, 94, 1))
+            drop-shadow(0 0 34px rgba(134, 239, 172, 0.85));
+  }
+}
+
+.map-frame.is-picked {
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 50%, #15803d 100%);
+  animation: pulse-picked 1.8s ease-in-out infinite;
+  z-index: 2;
+}
