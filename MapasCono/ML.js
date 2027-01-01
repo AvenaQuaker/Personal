@@ -128,3 +128,49 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   });
 });
+
+const coinScene = document.querySelector('#coin-scene');
+const coinJump = document.querySelector('#coin-jump');
+const coinEl = document.querySelector('#coin');
+const coinWidget = document.querySelector('#coin-widget');
+
+let currentRotation = 0;
+let isFlipping = false;
+
+const COIN_FACES = {
+  a: { label: 'Equipo A (MLA)', offset: 0 },
+  b: { label: 'Equipo B (MLB)', offset: 180 },
+};
+
+function flipCoin() {
+  if (isFlipping || !coinEl || !coinJump || !coinScene) return;
+  isFlipping = true;
+  coinWidget?.classList.add('is-disabled');
+
+  coinEl.classList.remove('is-landed');
+  coinJump.classList.remove('is-jumping');
+  void coinJump.offsetWidth;
+
+  const outcomeKey = Math.random() < 0.5 ? 'a' : 'b';
+  const spins = 6 + Math.floor(Math.random() * 4);
+  const tilt = (Math.random() - 0.5) * 18;
+  const baseTurns = Math.ceil(currentRotation / 360) * 360;
+  currentRotation = baseTurns + spins * 360 + COIN_FACES[outcomeKey].offset;
+
+  coinScene.classList.add('is-airborne');
+  coinJump.classList.add('is-jumping');
+  coinEl.style.transform = `rotateX(${tilt}deg) rotateY(${currentRotation}deg)`;
+
+  coinEl.addEventListener(
+    'transitionend',
+    (event) => {
+      if (event.propertyName !== 'transform') return;
+      coinScene.classList.remove('is-airborne');
+      coinEl.style.transform = `rotateX(0deg) rotateY(${currentRotation}deg)`;
+      coinEl.classList.add('is-landed');
+      coinWidget?.classList.remove('is-disabled');
+      isFlipping = false;
+    },
+    { once: true }
+  );
+}
