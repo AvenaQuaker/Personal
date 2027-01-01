@@ -249,8 +249,8 @@
 }
 .coin-widget {
   position: fixed;
-  bottom: 10rem;
-  right: 25rem;
+  bottom: 5rem;
+  right: 20rem;
   z-index: 30;
   display: flex;
   flex-direction: column;
@@ -267,8 +267,8 @@
 
 .coin-scene {
   position: relative;
-  width: 12rem;
-  height: 12rem;
+  width: 20rem;
+  height: 20rem;
   perspective: 1100px;
 }
 
