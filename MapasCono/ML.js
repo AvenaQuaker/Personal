@@ -147,7 +147,7 @@ function flipCoin() {
   isFlipping = true;
   coinWidget?.classList.add('is-disabled');
 
-  coinEl.classList.remove('is-landed');
+  coinEl.classList.remove('is-landed', 'winner-a', 'winner-b');
   coinJump.classList.remove('is-jumping');
   void coinJump.offsetWidth;
 
@@ -167,7 +167,7 @@ function flipCoin() {
       if (event.propertyName !== 'transform') return;
       coinScene.classList.remove('is-airborne');
       coinEl.style.transform = `rotateX(0deg) rotateY(${currentRotation}deg)`;
-      coinEl.classList.add('is-landed');
+      coinEl.classList.add('is-landed', outcomeKey === 'a' ? 'winner-a' : 'winner-b');
       coinWidget?.classList.remove('is-disabled');
       isFlipping = false;
     },
